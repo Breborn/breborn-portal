@@ -7,6 +7,7 @@ param(
     [string]$LeadIds = "",
     [switch]$All,
     [switch]$OnlySinWeb,
+    [switch]$OnlyWithIg,
     [switch]$DryRun
 )
 
@@ -240,6 +241,7 @@ $pending = @($leads | Where-Object {
     $_.has_whatsapp -and
     (-not [string]::IsNullOrEmpty($_.whatsapp)) -and
     ((-not $OnlySinWeb) -or (-not $_.has_website)) -and
+    ((-not $OnlyWithIg) -or (-not [string]::IsNullOrWhiteSpace($_.instagram))) -and
     (($cityFilterSet.Count -eq 0) -or ($cityFilterSet -contains $_.city)) -and
     (($trackFilterSet.Count -eq 0) -or ($trackFilterSet -contains $_.track)) -and
     (($categoryFilterSet.Count -eq 0) -or ($categoryFilterSet -contains $_.category)) -and
