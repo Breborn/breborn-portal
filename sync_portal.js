@@ -25,7 +25,7 @@ let appJs = fs.readFileSync(APP_JS, 'utf8');
 const compactLeads = JSON.stringify(leads);
 appJs = appJs.replace(
   /\/\/ Dataset embebido con .*?\r?\nconst EMBEDDED_LEADS = \[[\s\S]*?\];/,
-  `// Dataset embebido con ${leads.length} locales de Viña del Mar y Valparaíso\nconst EMBEDDED_LEADS = ${compactLeads};`
+  `// Dataset embebido con ${leads.length} emprendimientos (Sur de Chile & V Región)\nconst EMBEDDED_LEADS = ${compactLeads};`
 );
 fs.writeFileSync(APP_JS, appJs, 'utf8');
 
@@ -39,7 +39,7 @@ try {
   const status = execSync(`"${git}" status --porcelain`, { cwd: PORTAL_DIR }).toString().trim();
   if (status) {
     execSync(`"${git}" commit -m "sync: ${sentCount} enviados, ${pendingCount} pendientes (${leads.length} locales)"`, { cwd: PORTAL_DIR });
-    execSync(`"${git}" push origin main`, { cwd: PORTAL_DIR });
+    execSync(`"${git}" -c http.sslBackend=openssl push origin main`, { cwd: PORTAL_DIR });
     console.log('Pushed to GitHub Pages!');
   } else {
     console.log('No git changes to push.');
